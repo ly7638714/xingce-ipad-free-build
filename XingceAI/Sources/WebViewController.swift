@@ -61,6 +61,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         return nil
     }
 
+    @available(iOS 18.4, *)
     func webView(_ webView: WKWebView, runOpenPanelWith parameters: WKOpenPanelParameters, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping ([URL]?) -> Void) {
         filePickerCompletion = completionHandler
         let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.item], asCopy: true)
