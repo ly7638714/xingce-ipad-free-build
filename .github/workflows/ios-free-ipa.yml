@@ -1,0 +1,35 @@
+name: Build free unsigned iPad IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: command -v xcodegen >/dev/null || brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Build unsigned IPA
+        run: |
+          set -euo pipefail
+          xcodebuild -project XingceAI.xcodeproj -scheme XingceAI -configuration Release -sdk iphoneos -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' DEVELOPMENT_TEAM='' OTHER_CODE_SIGN_FLAGS='' build
+          APP=build/DerivedData/Build/Products/Release-iphoneos/XingceAI.app
+          test -d "$APP"
+          mkdir -p dist build/ipa/Payload
+          cp -R "$APP" build/ipa/Payload/XingceAI.app
+          (cd build/ipa && zip -qry ../../dist/XingceAI-v3.5.31-free-unsigned.ipa Payload)
+          shasum -a 256 dist/XingceAI-v3.5.31-free-unsigned.ipa | tee dist/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: XingceAI-v3.5.31-iPad-unsigned-IPA
+          path: |
+            dist/XingceAI-v3.5.31-free-unsigned.ipa
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,36 @@
+name: XingceAI
+options:
+  bundleIdPrefix: com.xingce.ai
+  deploymentTarget:
+    iOS: "15.0"
+  xcodeVersion: "15.4"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    DEVELOPMENT_LANGUAGE: zh-Hans
+targets:
+  XingceAI:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: XingceAI/Sources
+    resources:
+      - path: XingceAI/WebApp
+      - path: XingceAI/Assets.xcassets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.xingce.ai.ios
+        PRODUCT_NAME: XingceAI
+        INFOPLIST_FILE: XingceAI/Info.plist
+        MARKETING_VERSION: "3.5.31"
+        CURRENT_PROJECT_VERSION: "405031"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        SUPPORTS_MACCATALYST: NO
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+    scheme:
+      gatherCoverageData: false
+      testTargets: []
